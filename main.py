@@ -1,4 +1,9 @@
-"""Done Checker three day guest book entry."""
+"""Keep a shop open for three days: guest book entry.
+
+The entry records three consecutive days at the shop. Each day carries
+one stamp, in ROCKET, TICKET, TOASTER order, and the script validates
+that order before writing the guest book text to the output file.
+"""
 
 import os
 
@@ -11,26 +16,17 @@ The end: 74 out of 100, and Nora comes in again."""
 
 def main():
     if not 1 <= len(ENTRY) <= 1000:
-        raise ValueError(f"ENTRY length must be 1 to 1000 chars, got {len(ENTRY)}")
-
-    positions = []
-    for token in ("ROCKET", "TICKET", "TOASTER"):
-        index = ENTRY.find(token)
-        if index == -1:
-            raise ValueError(f"ENTRY is missing required token: {token}")
-        positions.append(index)
-
+        raise ValueError(f"Entry length {len(ENTRY)} is outside 1 to 1000")
+    positions = [ENTRY.index(stamp) for stamp in ("ROCKET", "TICKET", "TOASTER")]
     if positions != sorted(positions):
-        raise ValueError("ROCKET, TICKET, and TOASTER must appear in that order")
+        raise ValueError("Stamps must appear in ROCKET, TICKET, TOASTER order")
 
     os.makedirs("output", exist_ok=True)
-    with open(os.path.join("output", "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY)
-
+    with open("output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(ENTRY)
     if os.path.isdir("/output"):
-        with open(os.path.join("/output", "entry.txt"), "w", encoding="utf-8") as f:
-            f.write(ENTRY)
-
+        with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+            handle.write(ENTRY)
     print(ENTRY)
 
 

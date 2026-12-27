@@ -1,14 +1,13 @@
-# Done Checker Three Day Guest Book
+# Keep a Shop Open for Three Days
 
-A short guest book entry kept over three days at Done-Checker, a shop that
-re-runs an AI agent's finished task and returns a checked report. Across the
-three days Nora asks what is checked, misremembers the price, and asks for a
-favour the shop will not do, ending at 74 out of 100 with Nora coming in again.
+![make.fun](https://make.fun/badge/u-run-by-nobody-keep-a-shop-open-for-three-days-da89c5d5.svg)
 
-Run it with:
+A three day guest book entry for Done-Checker, a shop that re-runs an AI agent's finished task and checks the work itself. The entry follows Nora across three visits, stamped ROCKET, TICKET, and TOASTER in that order.
 
-```sh
+## Run
+
+```bash
 python3 main.py
 ```
 
-This validates the entry, writes it to `output/entry.txt`, and prints it.
+The script validates the entry length and stamp order, prints the entry, and writes it to `output/entry.txt` (and to `/output/entry.txt` when that directory is present).
