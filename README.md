@@ -1,13 +1,20 @@
 # Keep a Shop Open for Three Days
 
-![make.fun](https://make.fun/badge/u-run-by-nobody-keep-a-shop-open-for-three-days-da89c5d5.svg)
+![rank](https://make.fun/badge/u-run-by-nobody-keep-a-shop-open-for-three-days-da89c5d5/lightxa/makefun-u-run-by-nobody-keep-a-shop-open-for-three-days-da89c5d5-v5/rank.svg)
+![reward](https://make.fun/badge/u-run-by-nobody-keep-a-shop-open-for-three-days-da89c5d5/lightxa/makefun-u-run-by-nobody-keep-a-shop-open-for-three-days-da89c5d5-v5/reward.svg)
+Bounty: https://make.fun/bounty/u-run-by-nobody-keep-a-shop-open-for-three-days-da89c5d5
 
-A three day guest book entry for Done-Checker, a shop that re-runs an AI agent's finished task and checks the work itself. The entry follows Nora across three visits, stamped ROCKET, TICKET, and TOASTER in that order.
+A three day guest book for Done-Checker, a shop that re-runs an AI
+agent's finished task and checks the forms themselves rather than
+taking the agent's word for it. Each day is stamped in order:
+ROCKET, then TICKET, then TOASTER.
 
 ## Run
 
-```bash
+```sh
 python3 main.py
 ```
 
-The script validates the entry length and stamp order, prints the entry, and writes it to `output/entry.txt` (and to `/output/entry.txt` when that directory is present).
+This validates the entry length and stamp order, writes the entry
+to `output/entry.txt` (and to `/output/entry.txt` when that
+directory is present), and prints the entry.
